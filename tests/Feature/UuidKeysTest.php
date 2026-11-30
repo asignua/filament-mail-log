@@ -97,6 +97,19 @@ class UuidKeysTest extends TestCase
         $this->assertSame([7], MailLogRelation::query()->pluck('related_id')->map(fn ($v): int => (int) $v)->all());
     }
 
+    public function test_a_failed_column_probe_counts_as_an_integer_column_and_is_not_cached(): void
+    {
+        $this->remigrate(KeyUuidMember::class);
+
+        // The probe fails (the table cannot be read): fail safe, a UUID must not reach a column that may be an integer.
+        config()->set('filament-mail-log.relations.table', 'mail_log_relations_missing');
+        $this->assertSame('int', RelatedKeyType::current());
+
+        // The failure was not cached: once the column can be read, its real type counts.
+        config()->set('filament-mail-log.relations.table', 'mail_log_relations');
+        $this->assertSame('uuid', RelatedKeyType::current());
+    }
+
     public function test_a_user_and_an_order_are_linked_and_found_by_their_keys(): void
     {
         $order = Order::query()->create(['number' => 'SO-U', 'customer_name' => 'Ann', 'customer_email' => 'ann@example.test', 'total_cents' => 1000]);

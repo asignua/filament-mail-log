@@ -78,6 +78,11 @@ final class RelatedKeyType
         self::$column = null;
     }
 
+    /**
+     * Fails safe: when the column type cannot be read (no table yet, a connection problem) it counts as an integer
+     * column, so a UUID never reaches a column that may be an integer one. The failure is not cached: the next call
+     * probes again.
+     */
     private static function columnIsInteger(): bool
     {
         if (self::$column === null) {
@@ -85,7 +90,7 @@ final class RelatedKeyType
                 $relation = new MailLogRelation;
                 self::$column = strtolower(Schema::connection($relation->getConnectionName())->getColumnType($relation->getTable(), 'related_id'));
             } catch (Throwable) {
-                return false;
+                return true;
             }
         }
 

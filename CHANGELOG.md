@@ -5,7 +5,7 @@ All notable changes to `asignua/filament-mail-log` are documented here.
 ## v1.5.0 - 2026-11-30
 
 - **UUID / ULID keys:** `relations.key_type` defaults to the new `auto`, which types `related_id` after the primary key of the user model (bigint, `uuid` for `HasUuids`, `ulid` for `HasUlids`, `string` for other string keys), so apps with UUID / ULID models link their mail without any setting. `int`, `uuid`, `ulid` and `string` still work as before.
-- Existing installs need nothing: with `auto`, a `related_id` column that is already an integer is detected, and keys are validated against it (a UUID is skipped, never written). An explicitly published `key_type` keeps its value.
+- Existing installs need nothing: with `auto`, a `related_id` column that is already an integer is detected, and keys are validated against it (a UUID is skipped, never written). If the column type cannot be read, it counts as an integer column (fail safe; probed again next time). An explicitly published `key_type` keeps its value.
 - The suite also runs with UUID user (and related record) keys (extra CI job).
 
 ## v1.4.0 - 2026-11-10
