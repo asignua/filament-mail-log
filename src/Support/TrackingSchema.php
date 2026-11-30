@@ -59,6 +59,7 @@ final class TrackingSchema
     public static function forget(): void
     {
         self::$cache = [];
+        RelatedKeyType::forget();
     }
 
     private static function column(?string $connection, string $table, string $column): bool

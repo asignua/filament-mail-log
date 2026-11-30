@@ -36,8 +36,9 @@ return new class extends Migration
             $table->unsignedBigInteger('mail_log_id');
             // The morph class of the related model (its alias from Relation::morphMap(), or the class name).
             $table->string('related_type', 120);
-            // Typed like Laravel's morphs(): `relations.key_type` = int (default), uuid, ulid or string.
-            match (config('filament-mail-log.relations.key_type', 'int')) {
+            // Typed like Laravel's morphs(): `relations.key_type` = auto (default: follows the user model's key),
+            // int, uuid, ulid or string.
+            match (\Asignua\FilamentMailLog\Support\RelatedKeyType::forMigration()) {
                 'uuid' => $table->uuid('related_id'),
                 'ulid' => $table->ulid('related_id'),
                 'string' => $table->string('related_id', 64),

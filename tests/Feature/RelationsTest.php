@@ -252,6 +252,13 @@ class RelationsTest extends TestCase
 
     public function test_the_key_column_is_an_integer_by_default(): void
     {
+        // `relations.key_type` = auto follows the user model: an integer key gives an integer column.
+        config()->set('filament-mail-log.relations.key_type', 'auto');
+        config()->set('auth.providers.users.model', MailLog::class); // an integer key
+        \Illuminate\Support\Facades\Schema::drop('mail_log_relations');
+        (include __DIR__.'/../../database/migrations/create_mail_log_relations_table.php.stub')->up();
+        config()->set('auth.providers.users.model', User::class);
+
         $type = strtolower(\Illuminate\Support\Facades\Schema::getColumnType('mail_log_relations', 'related_id'));
 
         // `integer` on SQLite, `bigint` on MariaDB / MySQL, `int8` on PostgreSQL.

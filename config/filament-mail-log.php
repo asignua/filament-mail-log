@@ -184,14 +184,17 @@ return [
         'table' => env('MAIL_LOG_RELATIONS_TABLE', 'mail_log_relations'),
 
         /*
-         * Type of the `related_id` column, like the `morphs()` family of Laravel: `int` (unsignedBigInteger, the
-         * default), `uuid`, `ulid` or `string`. Pick the one your related models' primary keys use; a typed column
-         * is what lets `with('mailLogs')`, `withCount()` and `whereHas()` compare keys without a cast (PostgreSQL
-         * refuses `varchar = integer`). Models with DIFFERENT key types need `string` (the automatically related notifiable counts: a User with an integer id
-         * next to uuid Orders is skipped with `uuid`; use `string` or `relations.notifiable` = false). Then, on PostgreSQL, those
-         * three calls need the keys cast by hand. Read when the migration runs, so decide before migrating.
+         * Type of the `related_id` column, like the `morphs()` family of Laravel: `auto` (the default) follows the
+         * primary key of your user model (unsigned bigint for an integer key, `uuid` for HasUuids, `ulid` for HasUlids,
+         * `string` for any other string key); or set it yourself: `int`, `uuid`, `ulid` or `string`. A typed column is
+         * what lets `with('mailLogs')`, `withCount()` and `whereHas()` compare keys without a cast (PostgreSQL refuses
+         * `varchar = integer`). Models with DIFFERENT key types need `string` (the automatically related notifiable
+         * counts: a User with an integer id next to uuid Orders is skipped with `uuid`; use `string` or
+         * `relations.notifiable` = false). Then, on PostgreSQL, those three calls need the keys cast by hand. Read when
+         * the migration runs, so decide before migrating. With `auto`, a column that is already an integer (created
+         * with the old `int` default) stays the source of truth: keys it can not hold are skipped.
          */
-        'key_type' => env('MAIL_LOG_RELATIONS_KEY_TYPE', 'int'),
+        'key_type' => env('MAIL_LOG_RELATIONS_KEY_TYPE', 'auto'),
 
         /*
          * Relate a mail notification to its notifiable when that is an Eloquent model (not an on-demand route).

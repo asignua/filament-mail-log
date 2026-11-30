@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Asignua\FilamentMailLog\Models;
 
 use Asignua\FilamentMailLog\Support\LogConnection;
+use Asignua\FilamentMailLog\Support\RelatedKeyType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -44,7 +45,7 @@ class MailLogRelation extends Model
             return null;
         }
 
-        $type = config('filament-mail-log.relations.key_type', 'int');
+        $type = RelatedKeyType::current();
         $text = (string) $key;
 
         // Validated per column type: PostgreSQL refuses a malformed uuid with an error, MariaDB stores zeros silently.

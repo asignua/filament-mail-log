@@ -260,11 +260,21 @@ or its links are lost.
 
 **Key type.** A key the column can not hold is skipped, never written: with `uuid`, a related `User` with an integer id (notifiables are related automatically) gets no link; use `string`, or set `relations.notifiable` to `false`.
 
-**Key type (details).** `related_id` is typed like Laravel's `morphs()`: `relations.key_type` = `int` (default, unsigned bigint),
-`uuid`, `ulid` or `string`. Pick the one your models' primary keys use **before migrating**: it is what lets
+**Key type (details).** `related_id` is typed like Laravel's `morphs()`: `relations.key_type` = `auto` (default), `int`
+(unsigned bigint), `uuid`, `ulid` or `string`. Pick the one your models' primary keys use **before migrating**: it is what lets
 `Order::with('mailLogs')`, `withCount('mailLogs')` and `whereHas('mailLogs')` compare keys without a cast. PostgreSQL
 refuses `varchar = integer`, so on PostgreSQL a `string` column works only when every related model uses a string key
 (mixed key types need `string`, and then those three calls need a manual cast there; MySQL / MariaDB / SQLite do not care).
+
+#### UUID / ULID keys
+
+With the default `auto`, the column follows the primary key of your user model (`auth.providers.users.model`): unsigned
+bigint for an integer key, `uuid` for `HasUuids`, `ulid` for `HasUlids`, `string(64)` for any other string key. An app
+whose models use `HasUuids` / `HasUlids` therefore needs no setting at all; set `relations.key_type` yourself when the
+related models are keyed differently from the user model. **Existing installs need nothing:** a `related_id` column that
+is already an integer (created with the old `int` default) is detected and keys are still validated against it, so a
+UUID is skipped instead of reaching it. To relate UUID-keyed models there, recreate the (empty or disposable) table with
+the new type, or add a migration that changes `related_id` to `uuid` / `string`.
 
 Only saved models are linked, each once, at most `relations.max` (20) per message; an on-demand route
 (`Notification::route('mail', ...)`) has no model and is skipped. A resend inherits the links of the original. The
