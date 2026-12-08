@@ -8,8 +8,8 @@ use Asignua\FilamentMailLog\Enums\MailStatus;
 use Asignua\FilamentMailLog\Models\MailLog;
 use Asignua\FilamentMailLog\Support\MailRedactor;
 use Asignua\FilamentMailLog\Support\TrackingSchema;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Carbon;
 
 /**
  * Every query of the plugin that is not a Filament table hook.
@@ -99,7 +99,7 @@ class MailLogRepository
     /**
      * `queued` rows nobody picked up or closed for a long time (a retry that took another route, a purged queue).
      */
-    public function failStaleQueued(Carbon $before): int
+    public function failStaleQueued(CarbonInterface $before): int
     {
         return $this->fail(
             $this->query()->where('status', MailStatus::Queued->value)->where('updated_at', '<', $before),
@@ -110,7 +110,7 @@ class MailLogRepository
     /**
      * `sending` rows nobody confirmed for a long time: the sending process is gone.
      */
-    public function failStale(Carbon $before): int
+    public function failStale(CarbonInterface $before): int
     {
         return $this->fail(
             $this->query()->where('status', MailStatus::Sending->value)->where('updated_at', '<', $before),
@@ -121,7 +121,7 @@ class MailLogRepository
     /**
      * Deletes records created before $cutoff in chunks, returns how many went.
      */
-    public function prune(Carbon $cutoff): int
+    public function prune(CarbonInterface $cutoff): int
     {
         $deleted = 0;
 

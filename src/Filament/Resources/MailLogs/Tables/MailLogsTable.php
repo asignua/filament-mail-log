@@ -14,6 +14,7 @@ use Asignua\FilamentMailLog\Repositories\MailLogRepository;
 use Asignua\FilamentMailLog\Support\MailTypes;
 use Asignua\FilamentMailLog\Support\RelatedLabel;
 use Asignua\FilamentMailLog\Support\TrackingSchema;
+use Carbon\CarbonInterface;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\DatePicker;
@@ -243,7 +244,7 @@ class MailLogsTable
         return $query;
     }
 
-    private static function boundary(mixed $date, bool $end): Carbon
+    private static function boundary(mixed $date, bool $end): CarbonInterface
     {
         $day = Carbon::parse(is_string($date) ? $date : 'now', FilamentTimezone::get());
 

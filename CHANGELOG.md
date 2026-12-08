@@ -2,6 +2,12 @@
 
 All notable changes to `asignua/filament-mail-log` are documented here.
 
+## v1.5.1 - 2026-12-08
+
+- Fix: `mail-log:prune` and the stale-delivery sweep failed with a TypeError in apps that call `Date::use(CarbonImmutable::class)`. Repository methods now take any `Carbon\CarbonInterface`.
+- The test suite also runs with immutable dates (extra CI step).
+- Upgrading: Composer bump, nothing to change.
+
 ## v1.5.0 - 2026-11-30
 
 - **UUID / ULID keys:** `relations.key_type` defaults to the new `auto`, which types `related_id` after the primary key of the user model (bigint, `uuid` for `HasUuids`, `ulid` for `HasUlids`, `string` for other string keys), so apps with UUID / ULID models link their mail without any setting. `int`, `uuid`, `ulid` and `string` still work as before.
