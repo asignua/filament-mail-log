@@ -441,6 +441,8 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 All plugins: <https://filamentphp.com/plugins?q=asign>
 
+This plugin on asign.tech: <https://asign.tech/en/plugins/mail-log>
+
 Catalogue of free and commercial plugins: <https://asign.tech/en/plugins>
 
 ## License
